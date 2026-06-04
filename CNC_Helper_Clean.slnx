@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CNC_Helper_API/CNC_Helper_API/CNC_Helper_API.csproj" />
+  <Project Path="CNC_Helper_Clean/CNC_Helper_Clean.csproj" />
+</Solution>

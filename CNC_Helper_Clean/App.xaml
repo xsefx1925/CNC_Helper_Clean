@@ -1,0 +1,99 @@
+﻿<Application x:Class="CNC_Helper_Clean.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:CNC_Helper_Clean"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        
+
+            <!-- COLORS -->
+
+            <SolidColorBrush x:Key="BgBrush"
+                     Color="#050816"/>
+
+            <SolidColorBrush x:Key="CardBrush"
+                     Color="#11182A"/>
+
+            <SolidColorBrush x:Key="CardHoverBrush"
+                     Color="#18233B"/>
+
+            <SolidColorBrush x:Key="PrimaryBrush"
+                     Color="#4F8CFF"/>
+
+            <SolidColorBrush x:Key="SuccessBrush"
+                     Color="#29C76F"/>
+
+            <SolidColorBrush x:Key="DangerBrush"
+                     Color="#FF5454"/>
+
+            <SolidColorBrush x:Key="WarningBrush"
+                     Color="#FFBA3B"/>
+
+            <SolidColorBrush x:Key="TextSecondaryBrush"
+                     Color="#9BA3B4"/>
+
+            <!-- BUTTON -->
+
+            <Style TargetType="Button">
+
+                <Setter Property="Foreground"
+                Value="White"/>
+
+                <Setter Property="BorderThickness"
+                Value="0"/>
+
+                <Setter Property="Cursor"
+                Value="Hand"/>
+
+                <Setter Property="FontWeight"
+                Value="Bold"/>
+
+                <Setter Property="Template">
+
+                    <Setter.Value>
+
+                        <ControlTemplate TargetType="Button">
+
+                            <Border Background="{TemplateBinding Background}"
+                            CornerRadius="14">
+
+                                <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </ControlTemplate>
+
+                    </Setter.Value>
+
+                </Setter>
+
+            </Style>
+
+            <!-- TEXTBOX -->
+
+            <Style TargetType="TextBox">
+
+                <Setter Property="Foreground"
+                Value="White"/>
+
+                <Setter Property="Background"
+                Value="#101728"/>
+
+                <Setter Property="BorderBrush"
+                Value="#1E2A44"/>
+
+                <Setter Property="BorderThickness"
+                Value="2"/>
+
+                <Setter Property="FontSize"
+                Value="16"/>
+
+                <Setter Property="Padding"
+                Value="16"/>
+
+            </Style>
+
+        
+    </Application.Resources>
+</Application>

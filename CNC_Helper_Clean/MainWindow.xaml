@@ -1,0 +1,225 @@
+﻿<Window x:Class="CNC_Helper_Clean.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CNC Helper"
+        Height="820"
+        Width="620"
+        Background="#050816"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+
+        <!-- COLORS -->
+
+        <SolidColorBrush x:Key="CardBrush"
+                         Color="#11182A"/>
+
+        <SolidColorBrush x:Key="CardHoverBrush"
+                         Color="#17233B"/>
+
+        <SolidColorBrush x:Key="PrimaryBrush"
+                         Color="#4F8CFF"/>
+
+        <SolidColorBrush x:Key="SuccessBrush"
+                         Color="#29C76F"/>
+
+        <SolidColorBrush x:Key="DangerBrush"
+                         Color="#FF5A5A"/>
+
+        <SolidColorBrush x:Key="WarningBrush"
+                         Color="#FFBA3B"/>
+
+        <SolidColorBrush x:Key="TextSecondaryBrush"
+                         Color="#9BA3B4"/>
+
+        <!-- BUTTON STYLE -->
+
+        <Style TargetType="Button">
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontWeight"
+                    Value="Bold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="14">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <!-- TEXTBOX STYLE -->
+
+        <Style TargetType="TextBox">
+
+            <Setter Property="Background"
+                    Value="#101728"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#1E2A44"/>
+
+            <Setter Property="BorderThickness"
+                    Value="2"/>
+
+            <Setter Property="FontSize"
+                    Value="16"/>
+
+            <Setter Property="Padding"
+                    Value="16,0,16,0"/>
+
+            <Setter Property="Height"
+                    Value="54"/>
+
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="28">
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,28">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="CNC Helper"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+
+                <TextBlock Text="База шифров и решений"
+                           FontSize="15"
+                           Margin="0,8,0,0"
+                           Foreground="{StaticResource TextSecondaryBrush}"/>
+
+            </StackPanel>
+
+            <!-- USER -->
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <TextBlock x:Name="RoleText"
+                           Text="Пользователь"
+                           VerticalAlignment="Center"
+                           FontSize="15"
+                           Margin="0,0,16,0"
+                           Foreground="{StaticResource TextSecondaryBrush}"/>
+
+                <Button x:Name="AdminButton"
+                        Content="Вход"
+                        Width="120"
+                        Height="44"
+                        Background="{StaticResource PrimaryBrush}"
+                        Click="LoginButton_Click"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- SEARCH -->
+
+        <Grid Grid.Row="1"
+              Margin="0,0,0,24">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchBox"/>
+
+            <Button Grid.Column="1"
+                    Margin="12,0,0,0"
+                    Content="Поиск"
+                    Background="{StaticResource PrimaryBrush}"
+                    Click="SearchButton_Click"/>
+
+        </Grid>
+
+        <!-- LIST -->
+
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ListBox x:Name="DetailsList"
+                     Background="Transparent"
+                     BorderThickness="0">
+
+                <ListBox.ItemContainerStyle>
+
+                    <Style TargetType="ListBoxItem">
+
+                        <Setter Property="Margin"
+                                Value="0,0,0,18"/>
+
+                    </Style>
+
+                </ListBox.ItemContainerStyle>
+
+            </ListBox>
+
+        </ScrollViewer>
+
+        <!-- ADD -->
+
+        <Button x:Name="AddButton"
+                Grid.Row="3"
+                Content="+ Добавить шифр"
+                Height="58"
+                Margin="0,24,0,0"
+                Background="{StaticResource SuccessBrush}"
+                Visibility="Collapsed"
+                Click="AddDetail_Click"/>
+
+    </Grid>
+
+</Window>
