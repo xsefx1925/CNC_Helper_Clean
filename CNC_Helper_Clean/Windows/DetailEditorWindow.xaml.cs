@@ -4,6 +4,7 @@ using System;
 using System.Diagnostics;
 using System.Windows;
 using System.IO;
+using CNC_Helper_Clean.Services;
 
 namespace CNC_Helper_Clean
 {
@@ -35,7 +36,9 @@ namespace CNC_Helper_Clean
             }
         }
 
-        private void AddMedia_Click(object sender, RoutedEventArgs e)
+        private async void AddMedia_Click(
+         object sender,
+         RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
 
@@ -46,14 +49,35 @@ namespace CNC_Helper_Clean
 
             if (dialog.ShowDialog() == true)
             {
+                var apiService =
+     new ApiService();
+
                 foreach (var file in dialog.FileNames)
                 {
-                    Detail.MediaFiles.Add(new MediaFile
+                    try
                     {
-                        FilePath = file
-                    });
+                        string uploadedName =
+                            await apiService
+                                .UploadFileAsync(file);
 
-                    MediaList.Items.Add(file);
+                        Detail.MediaFiles.Add(
+                            new MediaFile
+                            {
+                                FilePath =
+                                    uploadedName
+                                        .Replace("\"", "")
+                            });
+
+                        MediaList.Items.Add(
+                            uploadedName
+                                .Replace("\"", ""));
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(
+                            "Ошибка загрузки файла:\n"
+                            + ex.Message);
+                    }
                 }
             }
         }
@@ -78,27 +102,31 @@ namespace CNC_Helper_Clean
 
             try
             {
-                if (MediaList.SelectedItem is string path)
+                string fileName =
+                    MediaList.SelectedItem.ToString();
+
+                string settingsJson =
+                    File.ReadAllText("ClientSettings.json");
+
+                string serverIp =
+                    System.Text.Json.JsonDocument
+                    .Parse(settingsJson)
+                    .RootElement
+                    .GetProperty("ServerIp")
+                    .GetString();
+
+                string url =
+                    $"http://{serverIp}:5197/media/{fileName}";
+
+                Process.Start(new ProcessStartInfo
                 {
-                    if (System.IO.File.Exists(path))
-                    {
-                        Process.Start(new ProcessStartInfo
-                        {
-                            FileName = path,
-                            UseShellExecute = true
-                        });
-                    }
-                    else
-                    {
-                        MessageBox.Show(
-                            "Файл не найден:\n" + path);
-                    }
-                }
+                    FileName = url,
+                    UseShellExecute = true
+                });
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Ошибка открытия файла:\n" + ex.Message);
+                MessageBox.Show(ex.Message);
             }
         }
 

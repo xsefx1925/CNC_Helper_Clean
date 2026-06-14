@@ -232,16 +232,23 @@ namespace CNC_Helper_Clean
                                 };
 
                             imageBorder.MouseLeftButtonUp +=
-                                (s, e) =>
-                                {
-                                    ImageViewerWindow viewer =
-                                        new ImageViewerWindow(
-                                            mediaUrl);
-
-                                    viewer.Owner = this;
-
-                                    viewer.ShowDialog();
-                                };
+      (s, e) =>
+      {
+          try
+          {
+              Process.Start(
+                  new ProcessStartInfo
+                  {
+                      FileName = mediaUrl,
+                      UseShellExecute = true
+                  });
+          }
+          catch
+          {
+              MessageBox.Show(
+                  "Не удалось открыть файл");
+          }
+      };
 
                             root.Children.Add(imageBorder);
                         }
@@ -325,25 +332,24 @@ namespace CNC_Helper_Clean
                         {
                             try
                             {
-                                if (isImage)
-                                {
-                                    ImageViewerWindow viewer =
-                                        new ImageViewerWindow(
-                                            mediaUrl);
-
-                                    viewer.Owner = this;
-
-                                    viewer.ShowDialog();
-                                }
-                                else
-                                {
-                                    Process.Start(
-                                        new ProcessStartInfo
-                                        {
-                                            FileName = mediaUrl,
-                                            UseShellExecute = true
-                                        });
-                                }
+                                mediaBorder.MouseLeftButtonUp +=
+    (s, e) =>
+    {
+        try
+        {
+            Process.Start(
+                new ProcessStartInfo
+                {
+                    FileName = mediaUrl,
+                    UseShellExecute = true
+                });
+        }
+        catch
+        {
+            MessageBox.Show(
+                "Не удалось открыть файл");
+        }
+    };
                             }
                             catch
                             {

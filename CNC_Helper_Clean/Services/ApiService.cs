@@ -5,6 +5,8 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.IO;
 using System.Text.Json;
+using System.Net.Http.Headers;
+
 
 namespace CNC_Helper_Clean.Services
 {
@@ -31,7 +33,30 @@ namespace CNC_Helper_Clean.Services
                 $"http://{serverIp}:5197/api/details";
         }
 
+        public async Task<string> UploadFileAsync(
+    string filePath)
+        {
+            using var form =
+                new MultipartFormDataContent();
 
+            using var stream =
+                File.OpenRead(filePath);
+
+            form.Add(
+                new StreamContent(stream),
+                "file",
+                Path.GetFileName(filePath));
+
+            var response =
+                await _httpClient.PostAsync(
+                    $"{BaseUrl}/upload",
+                    form);
+
+            response.EnsureSuccessStatusCode();
+
+            return await response.Content
+                .ReadAsStringAsync();
+        }
         public async Task<List<Detail>> GetDetailsAsync()
         {
             return await _httpClient
