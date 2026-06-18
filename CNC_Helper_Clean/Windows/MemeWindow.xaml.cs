@@ -24,6 +24,9 @@ namespace CNC_Helper_Clean
             object sender,
             RoutedEventArgs e)
         {
+            MessageBox.Show(
+    AppDomain.CurrentDomain.BaseDirectory);
+
             try
             {
                 string folder =

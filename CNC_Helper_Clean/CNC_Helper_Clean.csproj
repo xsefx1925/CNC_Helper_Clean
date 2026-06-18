@@ -9,62 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="meme1.mp4.mp4" />
-    <None Remove="meme10.mp4.mp4" />
-    <None Remove="meme11.mp4.mp4" />
-    <None Remove="meme12.mp4.mp4" />
-    <None Remove="meme13.mp4.mp4" />
     <None Remove="meme2.mp4.mp4" />
-    <None Remove="meme3.mp4.mp4" />
-    <None Remove="meme4.mp4.mp4" />
-    <None Remove="meme5.mp4.mp4" />
-    <None Remove="meme6.mp4.mp4" />
-    <None Remove="meme7.mp4.mp4" />
-    <None Remove="meme8.mp4.mp4" />
-    <None Remove="meme9.mp4.mp4" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="ClientSettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="meme1.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme10.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme11.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme12.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme13.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="meme2.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme3.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme4.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme5.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme6.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme7.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme8.mp4.mp4">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="meme9.mp4.mp4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
