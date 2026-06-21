@@ -21,22 +21,18 @@ namespace CNC_Helper_Clean
         }
 
         private void MemeWindow_Loaded(
-            object sender,
-            RoutedEventArgs e)
+     object sender,
+     RoutedEventArgs e)
         {
-            MessageBox.Show(
-    AppDomain.CurrentDomain.BaseDirectory);
-
             try
             {
                 string folder =
-                  AppDomain.CurrentDomain.BaseDirectory;
+                    AppDomain.CurrentDomain.BaseDirectory;
 
-                // Ищем все meme*.mp4
-
-                var files = System.IO.Directory.GetFiles(
-                    folder,
-                    "meme*.mp4");
+                var files =
+                    System.IO.Directory.GetFiles(
+                        folder,
+                        "meme*.mp4");
 
                 if (files.Length == 0)
                 {
@@ -48,19 +44,14 @@ namespace CNC_Helper_Clean
                     return;
                 }
 
-                // Случайный мем
-
-                Random random = new Random();
+                Random random =
+                    new Random();
 
                 string randomVideo =
                     files[random.Next(files.Length)];
 
-                // Запускаем
-
                 MemePlayer.Source =
                     new Uri(randomVideo);
-
-                MemePlayer.Volume = 1.0;
 
                 MemePlayer.Play();
             }
@@ -73,7 +64,6 @@ namespace CNC_Helper_Clean
                 Close();
             }
         }
-
         private void Close_Click(
             object sender,
             RoutedEventArgs e)
